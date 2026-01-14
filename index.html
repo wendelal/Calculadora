@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora moderna de emissões de CO₂ - Descubra o impacto ambiental de suas viagens">
+    <meta name="keywords" content="CO2, emissões, carbono, sustentabilidade, meio ambiente">
+    <meta name="author" content="EcoTravel Solutions">
+    <title>EcoCalc - Calculadora Inteligente de Emissões CO₂</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <header class="header">
+        <div class="header__logo">🌍</div>
+        <h1 class="header__title">EcoCalc - Calculadora de Carbono</h1>
+        <p class="header__subtitle">Meça o impacto ambiental de suas viagens e tome decisões mais sustentáveis</p>
+        <div class="header__badge">✓ Certificado Sustentável 2026</div>
+    </header>
+
+    <main class="main">
+        <div class="info-banner">
+            <span class="info-banner__icon">💡</span>
+            <p class="info-banner__text">Dica: Escolher transportes mais sustentáveis pode reduzir até 80% das emissões!</p>
+        </div>
+        
+        <form id="calculator-form" class="calculator-form">
+            <h2 class="calculator-form__heading">Configure sua Viagem</h2>
+            
+            <div class="form-group">
+                <label for="origin" class="form-group__label">
+                    <span class="form-group__label-icon">📍</span>
+                    Cidade de Origem
+                </label>
+                <input 
+                    type="text" 
+                    id="origin" 
+                    class="form-group__input" 
+                    list="cities-list" 
+                    placeholder="Ex: São Paulo"
+                    required
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="destination" class="form-group__label">
+                    <span class="form-group__label-icon">🎯</span>
+                    Cidade de Destino
+                </label>
+                <input 
+                    type="text" 
+                    id="destination" 
+                    class="form-group__input" 
+                    list="cities-list" 
+                    placeholder="Ex: Rio de Janeiro"
+                    required
+                    autocomplete="off"
+                >
+            </div>
+
+            <datalist id="cities-list"></datalist>
+
+            <div class="form-group">
+                <label for="distance" class="form-group__label">
+                    <span class="form-group__label-icon">📏</span>
+                    Distância da Viagem (km)
+                </label>
+                <input 
+                    type="number" 
+                    id="distance" 
+                    class="form-group__input" 
+                    readonly
+                    placeholder="0"
+                    min="0"
+                >
+                <small class="form-group__helper-text">💬 A distância é calculada automaticamente</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-group__checkbox">
+                    <input 
+                        type="checkbox" 
+                        id="manual-distance" 
+                        class="form-group__checkbox-input"
+                    >
+                    <span class="form-group__checkbox-label">✏️ Inserir distância manualmente</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="form-group__label">
+                    <span class="form-group__label-icon">🚀</span>
+                    Selecione o Meio de Transporte
+                </label>
+                <div class="transport-grid">
+                    <label class="transport-grid__option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="bicycle" 
+                            class="transport-grid__radio"
+                        >
+                        <span class="transport-grid__label">
+                            <span class="transport-grid__icon">🚲</span>
+                            <span class="transport-grid__text">Bicicleta</span>
+                            <span class="transport-grid__badge">Zero Emissão</span>
+                        </span>
+                    </label>
+
+                    <label class="transport-grid__option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="car" 
+                            class="transport-grid__radio"
+                            checked
+                        >
+                        <span class="transport-grid__label">
+                            <span class="transport-grid__icon">🚗</span>
+                            <span class="transport-grid__text">Carro</span>
+                            <span class="transport-grid__badge">Padrão</span>
+                        </span>
+                    </label>
+
+                    <label class="transport-grid__option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="bus" 
+                            class="transport-grid__radio"
+                        >
+                        <span class="transport-grid__label">
+                            <span class="transport-grid__icon">🚌</span>
+                            <span class="transport-grid__text">Ônibus</span>
+                            <span class="transport-grid__badge">Eficiente</span>
+                        </span>
+                    </label>
+
+                    <label class="transport-grid__option">
+                        <input 
+                            type="radio" 
+                            name="transport" 
+                            value="truck" 
+                            class="transport-grid__radio"
+                        >
+                        <span class="transport-grid__label">
+                            <span class="transport-grid__icon">🚚</span>
+                            <span class="transport-grid__text">Caminhão</span>
+                            <span class="transport-grid__badge">Alto Impacto</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="form-submit">
+                <span class="form-submit__icon">🔍</span>
+                <span class="form-submit__text">Calcular Pegada de Carbono</span>
+            </button>
+        </form>
+
+        <section id="results" class="results hidden">
+            <h2 class="results__heading">📊 Resultados da Análise</h2>
+            <div id="results-content" class="results__content"></div>
+        </section>
+
+        <section id="comparison" class="comparison hidden">
+            <h2 class="comparison__heading">⚖️ Comparativo de Transportes</h2>
+            <div id="comparison-content" class="comparison__content"></div>
+        </section>
+
+        <section id="carbon-credits" class="carbon-credits hidden">
+            <h2 class="carbon-credits__heading">🌱 Créditos de Carbono</h2>
+            <div id="carbon-credits-content" class="carbon-credits__content"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__credits">💚 Desenvolvido por EcoTravel Solutions © 2026</p>
+            <p class="footer__info">Projeto de Conscientização Ambiental | Tecnologia sustentável para um futuro melhor</p>
+            <div class="footer__social">
+                <span>Compartilhe: 🌐 Twitter | 📘 Facebook | 📷 Instagram</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/routes-data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
